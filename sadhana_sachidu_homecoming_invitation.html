@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090708">
+<title>Sadhana &amp; Sachidu | Homecoming Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#090708;--panel:#130b0e;--wine:#4c101d;--red:#8f2638;--gold:#c9a978;--cream:#f3e9dc;--muted:#c7b7ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 28%,#241016 0%,#100a0d 44%,#070607 100%);color:var(--cream);font-family:Manrope,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#d2b78c 0.55px,transparent .55px);background-size:27px 27px;mask-image:linear-gradient(transparent,#000 25%,#000 80%,transparent);z-index:0}
+button{font:inherit}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.petal{position:absolute;top:-24px;width:7px;height:12px;border-radius:80% 10% 80% 10%;background:linear-gradient(140deg,#b84b5a,#4c101d);opacity:.42;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg)}}
+.stage{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:32px 18px}
+.envelope-wrap{width:min(440px,92vw);text-align:center;transition:opacity .8s ease,transform .8s ease}
+.eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 25px}
+.envelope{position:relative;width:100%;aspect-ratio:1.48/1;cursor:pointer;border:1px solid rgba(201,169,120,.55);background:linear-gradient(145deg,#291018,#10090c 62%,#210d14);box-shadow:0 28px 85px #000b, inset 0 0 35px #0008;isolation:isolate;perspective:1000px;outline:none}
+.envelope:before{content:"";position:absolute;inset:13px;border:1px solid rgba(201,169,120,.32);z-index:4;pointer-events:none}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#39121e,#160b10)}
+.env-left,.env-right,.env-bottom{position:absolute;inset:0;z-index:2}
+.env-left{clip-path:polygon(0 0,50% 56%,0 100%);background:linear-gradient(120deg,#421522,#1b0b11)}
+.env-right{clip-path:polygon(100% 0,50% 56%,100% 100%);background:linear-gradient(240deg,#35111b,#16090e)}
+.env-bottom{clip-path:polygon(0 100%,50% 48%,100% 100%);background:linear-gradient(0deg,#12080c,#3b1420)}
+.env-flap{position:absolute;inset:0;z-index:5;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform 1s cubic-bezier(.2,.75,.2,1);background:linear-gradient(160deg,#5b1a2a,#210b12 78%);filter:drop-shadow(0 5px 7px #0008)}
+.ribbon{position:absolute;z-index:6;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#650f22,#a12c40 48%,#5b1020);box-shadow:0 0 16px #0008;opacity:.88}
+.seal{position:absolute;z-index:7;left:50%;top:53%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#b34b59,#681528 60%,#330b15);border:1px solid #d1a779;box-shadow:0 4px 15px #000b,inset 0 0 0 4px #7c2637,inset 0 0 0 5px #c69e70;color:#e8cba0;font-family:"Great Vibes",cursive;font-size:29px}
+.envelope-name{position:absolute;z-index:8;left:0;right:0;top:20%;font-family:"Great Vibes",cursive;font-size:clamp(31px,7vw,47px);color:#f0d7b5;text-shadow:0 2px 9px #000;pointer-events:none}
+.tap{margin:28px 0 0;color:#e6d4c0;font-size:10px;letter-spacing:.34em;text-transform:uppercase;animation:pulse 2.3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.opening .seal{opacity:0;transition:opacity .25s}
+.opening .envelope{animation:envelopeOut 1.35s .65s forwards}
+@keyframes envelopeOut{to{transform:translateY(40px) scale(.88);opacity:0}}
+.invitation{display:none;position:relative;z-index:3;width:min(620px,94vw);margin:0 auto;padding:24px 0 64px;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.invitation.visible{display:block}
+.invitation.show{opacity:1;transform:translateY(0)}
+.paper{position:relative;overflow:hidden;padding:clamp(30px,7vw,62px) clamp(22px,7vw,66px);text-align:center;background:linear-gradient(145deg,#1a1013,#100b0d 55%,#1a0d12);border:1px solid rgba(201,169,120,.75);box-shadow:0 30px 100px #000b,inset 0 0 0 7px #160d10,inset 0 0 0 8px rgba(201,169,120,.26)}
+.paper:before{content:"";position:absolute;inset:15px;border:1px solid rgba(201,169,120,.3);pointer-events:none}
+.corner{position:absolute;width:44px;height:44px;border-color:var(--gold);opacity:.8}
+.c1{top:22px;left:22px;border-top:1px solid;border-left:1px solid}.c2{top:22px;right:22px;border-top:1px solid;border-right:1px solid}.c3{bottom:22px;left:22px;border-bottom:1px solid;border-left:1px solid}.c4{bottom:22px;right:22px;border-bottom:1px solid;border-right:1px solid}
+.smallcap{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);line-height:1.8}
+.intro{font-family:"Cormorant Garamond",serif;font-size:clamp(18px,3vw,21px);line-height:1.6;color:#e8d9ca;margin:20px auto 12px;max-width:440px}
+.names{font-family:"Great Vibes",cursive;font-size:clamp(54px,11vw,82px);font-weight:400;line-height:1.12;color:#e7c99d;margin:8px 0 12px;text-shadow:0 3px 22px #8f263833}
+.amp{font-family:"Cormorant Garamond",serif;font-size:.55em;color:#a94a58;vertical-align:middle;padding:0 5px}
+.rule{width:82px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.parents{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.65;color:#e5d6c8}
+.parents p{margin:6px 0}
+.parents .label{font-family:Manrope,sans-serif;font-size:8px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-top:15px}
+.guest{margin:23px auto 8px;font-family:"Cormorant Garamond",serif;font-size:23px;color:#f1dfca}
+.event-label{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.venue{font-family:"Cormorant Garamond",serif;font-size:29px;color:#e7c99d;margin:7px 0}
+.address{font-size:12px;line-height:1.8;color:var(--muted);max-width:350px;margin:0 auto}
+.details{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:26px auto 8px}
+.detail{min-width:130px}
+.detail strong{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:500;color:#f0dfce;margin-top:6px}
+.detail span{font-size:8px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.rsvp{margin-top:26px;font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.8;color:#e6d8ca}
+.rsvp b{font-weight:500;color:#e7c99d}
+.footer-note{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#a98c78;margin-top:26px}
+.music{position:fixed;z-index:10;right:18px;bottom:18px;display:none;align-items:center;gap:10px;padding:9px 13px;border:1px solid #9b7654;background:#140b0feF;color:#e8d8c6;box-shadow:0 8px 30px #0008;backdrop-filter:blur(12px)}
+.music.visible{display:flex}
+.music button{border:0;background:none;color:var(--gold);cursor:pointer;font-size:17px;padding:2px}
+.music label{font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.music input{width:66px;accent-color:#b36b70}
+.fallback{display:none;position:fixed;z-index:12;left:50%;bottom:75px;transform:translateX(-50%);background:#241017;border:1px solid var(--gold);padding:10px 14px;font-size:11px;color:var(--cream);white-space:nowrap}
+.fallback a{color:#e7c99d}
+#yt{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:.001;pointer-events:none}
+@media(max-width:480px){.stage{padding:20px 15px}.envelope-wrap{width:min(390px,92vw)}.details{gap:20px}.paper{padding-left:22px;padding-right:22px}.music{right:10px;bottom:10px}.music input{width:48px}.rsvp{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<div class="stage" id="stage">
+  <main class="envelope-wrap" id="envelopeWrap">
+    <p class="eyebrow">A celebration of love &amp; togetherness</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+      <div class="env-back"></div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div>
+      <div class="env-flap"></div><div class="ribbon"></div>
+      <div class="envelope-name">Sadhana <span style="font-family:'Cormorant Garamond',serif;font-size:.48em">&amp;</span> Sachidu</div>
+      <div class="seal">S</div>
+    </div>
+    <p class="tap">Tap to open invitation</p>
+  </main>
+  <article class="invitation" id="invitation" aria-label="Homecoming invitation">
+    <div class="paper">
+      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <div class="smallcap">With the blessings of our families</div>
+      <p class="intro">Together with our beloved parents, we warmly invite you to celebrate our homecoming.</p>
+      <h1 class="names">Sadhana <span class="amp">&amp;</span> Sachidu</h1>
+      <div class="rule"></div>
+      <section class="parents">
+        <div class="label">Bride's parents</div>
+        <p>Mr. W.A. Kumara &amp; Mrs. P.A.K. Sriyalatha</p>
+        <div class="label">Groom's parents</div>
+        <p>Mr. P.A. Saman &amp; Mrs. L.M. Rajapaksha</p>
+      </section>
+      <p class="guest">Together with their families, request the pleasure of the company of</p>
+      <div class="event-label">Our special guest</div>
+      <p class="venue" style="font-size:27px">Mr. Heshan</p>
+      <div class="rule"></div>
+      <div class="event-label">Venue</div>
+      <h2 class="venue">Kanvil Grand</h2>
+      <p class="address">No.15, Neelammahara Road,<br>Katuwala, Boralesgamuwa.</p>
+      <div class="details">
+        <div class="detail"><span>Date</span><strong>16 January 2027</strong></div>
+        <div class="detail"><span>Time</span><strong>6:30 PM – 12:00 AM</strong></div>
+      </div>
+      <div class="rule"></div>
+      <div class="event-label">Kindly RSVP</div>
+      <div class="rsvp"><b>Sachidu</b> · 0712190113<br><b>Sadhana</b> · 0711310917</div>
+      <div class="footer-note">With love · Sadhana &amp; Sachidu</div>
+    </div>
+  </article>
+</div>
+<div class="music" id="musicControl">
+  <button id="musicToggle" aria-label="Turn music off" title="Music on/off">♫</button>
+  <label id="musicState">Music on</label>
+  <input id="volume" type="range" min="0" max="100" value="45" aria-label="Music volume">
+</div>
+<div class="fallback" id="fallback">Music not loading? <a href="https://youtu.be/W-ZYJkNO_Bs?si=pYpZEu6dADOuyb9n" target="_blank" rel="noopener">Open the original song on YouTube</a></div>
+<div id="yt"></div>
+<script>
+const videoId='W-ZYJkNO_Bs';
+let player, playerReady=false, musicOn=true, opened=false;
+const envelope=document.getElementById('envelope');
+const wrap=document.getElementById('envelopeWrap');
+const invitation=document.getElementById('invitation');
+const musicControl=document.getElementById('musicControl');
+const toggle=document.getElementById('musicToggle');
+const state=document.getElementById('musicState');
+const volume=document.getElementById('volume');
+function loadYouTube(){
+  if(window.YT&&window.YT.Player){createPlayer();return}
+  if(!document.getElementById('youtube-api')){
+    const s=document.createElement('script');s.id='youtube-api';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  }
+}
+window.onYouTubeIframeAPIReady=()=>createPlayer();
+function createPlayer(){
+  if(player||!window.YT||!YT.Player)return;
+  player=new YT.Player('yt',{height:'1',width:'1',videoId,playerVars:{autoplay:0,controls:0,loop:1,playlist:videoId,playsinline:1,rel:0},events:{
+    onReady:()=>{playerReady=true;player.setVolume(Number(volume.value));},
+    onError:()=>{document.getElementById('fallback').style.display='block'}
+  }});
+}
+function startMusic(){
+  loadYouTube();
+  if(playerReady&&player){player.setVolume(Number(volume.value));player.playVideo();musicOn=true;updateMusic()}
+  else{
+    const startedAt=Date.now();
+    const wait=setInterval(()=>{
+      if(playerReady&&player){clearInterval(wait);if(opened){player.setVolume(Number(volume.value));player.playVideo();musicOn=true;updateMusic()}}
+      else if(Date.now()-startedAt>9000){clearInterval(wait);document.getElementById('fallback').style.display='block'}
+    },250);
+  }
+}
+function updateMusic(){toggle.textContent=musicOn?'♫':'♪';state.textContent=musicOn?'Music on':'Music off';toggle.setAttribute('aria-label',musicOn?'Turn music off':'Turn music on')}
+function openInvitation(){
+  if(opened)return;opened=true;
+  document.body.classList.add('opening');
+  wrap.classList.add('opening');
+  startMusic();
+  setTimeout(()=>{invitation.classList.add('visible');requestAnimationFrame(()=>invitation.classList.add('show'));musicControl.classList.add('visible');document.getElementById('stage').style.display='block';},950);
+  setTimeout(()=>{wrap.style.display='none';},1750);
+}
+envelope.addEventListener('click',openInvitation);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation()}});
+toggle.addEventListener('click',()=>{
+  if(!playerReady){startMusic();return}
+  if(musicOn){player.pauseVideo();musicOn=false}else{player.playVideo();musicOn=true}
+  updateMusic();
+});
+volume.addEventListener('input',()=>{if(playerReady)player.setVolume(Number(volume.value))});
+const petals=document.getElementById('petals');
+for(let i=0;i<18;i++){const p=document.createElement('span');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(12+Math.random()*15)+'s';p.style.animationDelay=(-Math.random()*25)+'s';p.style.setProperty('--drift',(Math.random()*100-50)+'px');p.style.opacity=(.18+Math.random()*.3);petals.appendChild(p)}
+</script>
+</body>
+</html>
